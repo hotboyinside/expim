@@ -1,0 +1,44 @@
+:root {
+  --color-surface-page: var(--palette-sage-100);
+  --color-surface-panel: var(--palette-white);
+  --color-surface-subtle: var(--palette-sage-50);
+  --color-surface-inset: var(--palette-sage-100);
+  --color-surface-clear: var(--palette-transparent);
+  --color-surface-hover: var(--palette-green-50);
+  --color-surface-selected: var(--palette-green-100);
+  --color-surface-highlight: var(--palette-green-700);
+  --color-surface-highlight-hover: var(--palette-green-800);
+  --color-backdrop: var(--palette-green-alpha-33);
+  --color-shadow: var(--palette-green-alpha-13);
+
+  --color-text-primary: var(--palette-sage-900);
+  --color-text-secondary: var(--palette-sage-600);
+  --color-text-accent: var(--palette-green-700);
+  --color-text-inverse: var(--palette-white);
+  --color-text-inverse-secondary: var(--palette-green-200);
+
+  --color-border-default: var(--palette-sage-200);
+  --color-border-input: var(--palette-sage-300);
+  --color-border-hover: var(--palette-green-700);
+  --color-focus-ring: var(--palette-amber-600);
+  --color-action-primary: var(--palette-green-700);
+  --color-action-primary-hover: var(--palette-green-850);
+
+  --color-status-success-surface: var(--palette-green-150);
+  --color-status-error: var(--palette-red-700);
+  --color-amount-positive: var(--palette-green-700);
+  --color-amount-negative: var(--palette-red-700);
+
+  --color-brand-background: var(--palette-green-700);
+  --color-brand-symbol: var(--palette-lime-200);
+
+  --color-chart-revenue: var(--palette-green-300);
+  --color-chart-profit: var(--palette-green-700);
+  --color-chart-loss: var(--palette-red-700);
+  --color-chart-commission: var(--palette-green-700);
+  --color-chart-logistics: var(--palette-green-300);
+  --color-chart-advertising: var(--palette-amber-400);
+  --color-chart-empty: var(--palette-sage-200);
+  --color-chart-grid: var(--palette-sage-200);
+  --color-chart-hover: var(--palette-green-alpha-03);
+}

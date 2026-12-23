@@ -1,0 +1,29 @@
+:root {
+  --palette-transparent: transparent;
+  --palette-white: #ffffff;
+
+  --palette-sage-50: #f7f9f7;
+  --palette-sage-100: #f5f6f2;
+  --palette-sage-200: #dee5df;
+  --palette-sage-300: #c9d4cd;
+  --palette-sage-600: #60716c;
+  --palette-sage-900: #1c302c;
+
+  --palette-green-50: #edf4ef;
+  --palette-green-100: #e2f1e7;
+  --palette-green-150: #dfefe3;
+  --palette-green-200: #d5f3df;
+  --palette-green-300: #9ed6ba;
+  --palette-green-700: #135b49;
+  --palette-green-800: #104f40;
+  --palette-green-850: #0d493b;
+
+  --palette-lime-200: #d2f3be;
+  --palette-amber-400: #eab563;
+  --palette-amber-600: #d38c37;
+  --palette-red-700: #ac3928;
+
+  --palette-green-alpha-03: #24644b08;
+  --palette-green-alpha-13: #153d3020;
+  --palette-green-alpha-33: #10241f55;
+}

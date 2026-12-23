@@ -1,0 +1,174 @@
+.charts {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: var(--gap);
+}
+.legend,
+.fees,
+.list span,
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.legend {
+  gap: 16px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.list span:before,
+.legend span:before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+.legend span:first-child:before {
+  background: var(--color-chart-revenue);
+}
+.legend span:last-child:before {
+  background: var(--color-chart-profit);
+}
+.list [data-fee='commission'] span:before {
+  background: var(--color-chart-commission);
+}
+.list [data-fee='logistics'] span:before {
+  background: var(--color-chart-logistics);
+}
+.list [data-fee='advertising'] span:before {
+  background: var(--color-chart-advertising);
+}
+.fees {
+  justify-content: space-evenly;
+  gap: 18px;
+  min-height: 218px;
+}
+.ring {
+  background: conic-gradient(
+    var(--color-chart-commission) var(--commission-end),
+    var(--color-chart-logistics) 0 var(--logistics-end),
+    var(--color-chart-advertising) 0
+  );
+  width: min(47%, 178px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.ring[data-empty='true'] {
+  background: var(--color-chart-empty);
+}
+.ring > div {
+  border-radius: 50%;
+  background: var(--color-surface-panel);
+  width: 76%;
+  height: 76%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+.ring strong {
+  font-size: clamp(14px, 1.4vw, 21px);
+  line-height: 1.1;
+  max-width: 90%;
+  overflow-wrap: anywhere;
+}
+.list {
+  display: grid;
+  gap: 16px;
+  font-weight: 600;
+}
+.list span {
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--color-text-secondary);
+  margin-bottom: 3px;
+}
+.list div div {
+  padding-left: 17px;
+}
+.list small {
+  margin-left: 6px;
+  font-weight: 400;
+}
+.plot {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-top: 10px;
+}
+.axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 187px;
+  text-align: right;
+}
+.scroll {
+  overflow: auto;
+  flex: 1;
+  padding: 8px 0 34px;
+}
+.canvas {
+  height: 170px;
+  display: flex;
+  position: relative;
+}
+.canvas i {
+  position: absolute;
+  width: 100%;
+  border-top: 1px dashed var(--color-chart-grid);
+}
+.canvas button {
+  flex: 1;
+  position: relative;
+  background: var(--color-surface-clear);
+  justify-content: center;
+  border-radius: 0;
+  padding: 0;
+}
+.canvas button:hover {
+  background: var(--color-chart-hover);
+}
+.canvas b {
+  position: absolute;
+  right: 51%;
+  background: var(--color-chart-revenue);
+  width: min(23%, 38px);
+  border-radius: 5px 5px 0 0;
+}
+.canvas b + b {
+  left: 51%;
+  background: var(--color-chart-profit);
+}
+.canvas b[data-loss='true'] {
+  background: var(--color-chart-loss);
+}
+.canvas small {
+  position: absolute;
+  top: calc(100% + 10px);
+  font-size: 12px;
+}
+@media (max-width: 1100px) {
+  .charts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .legend {
+    gap: 8px;
+  }
+  .charts header {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 920px) {
+  .charts {
+    grid-template-columns: 1fr;
+  }
+  .fees {
+    min-height: 185px;
+  }
+}
