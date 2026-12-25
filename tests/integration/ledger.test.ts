@@ -1,5 +1,5 @@
 import { saleInput, backdatedReceipt } from '../constants/operations'
-import { afterEach, beforeEach, expect, test } from 'vitest'
+import { beforeEach, expect, test } from 'vitest'
 import { buildApp } from '../../services/api/src/app'
 import { postgres } from '../../services/api/src/database'
 import { demo } from '../../services/api/src/demo'
@@ -13,9 +13,16 @@ beforeEach(async () => {
   if (url) {
     const admin = postgres(url)
     const schema = 'expim_test_' + crypto.randomUUID().replaceAll('-', '')
-    await admin.transaction((session) =>
-      session.script('CREATE SCHEMA ' + schema),
-    )
+
+    try {
+      await admin.transaction((session) =>
+        session.script('CREATE SCHEMA ' + schema),
+      )
+    } catch (error) {
+      await admin.close()
+      throw error
+    }
+
     const scoped = new URL(url)
     scoped.searchParams.set('options', '-c search_path=' + schema)
     const isolated = postgres(scoped.toString())
@@ -38,11 +45,16 @@ beforeEach(async () => {
   }
 
   app = buildApp(db)
-  await setup(db)
-  await setup(db)
-})
-afterEach(async () => {
-  await app.close()
+
+  try {
+    await setup(db)
+    await setup(db)
+  } catch (error) {
+    await app.close()
+    throw error
+  }
+
+  return () => app.close()
 })
 
 async function report(query = '') {
